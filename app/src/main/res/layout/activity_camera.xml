@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".CameraActivity">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <ImageView
+        android:id="@+id/frameOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/marcocamara"
+        android:alpha="0.6"
+        android:scaleType="fitCenter" />
+
+    <!-- Botón para capturar -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnCapture"
+        android:background="@drawable/bg_boton_camara_redondo"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center|bottom"
+        android:layout_marginBottom="40dp"
+        android:padding="16dp"
+        android:textStyle="bold" />
+
+</FrameLayout>

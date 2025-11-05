@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">inventariointeligente</string>
+    <string name="api_key">AIzaSyDiHCfCjzf-C8A8ZaYPknAQEoJ_WYTxhhk</string>
+    <string name="marco_camara">Marco de captura de cámara</string>
+    <string name="splash_logo">Logo de la aplicación</string>
+</resources>
