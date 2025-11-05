@@ -195,78 +195,7 @@ public class ProductFormDialog {
         }
     }
 
-    // Método para un solo producto (compatibilidad hacia atrás)
-    public static void show(Context context, String name, String quantity, String unit, String unitPrice, String totalPrice, OnProductsSavedListener listener) {
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_product_form, null);
-
-        LinearLayout containerList = view.findViewById(R.id.containerProductList);
-        LinearLayout containerForm = view.findViewById(R.id.containerEditForm);
-        LinearLayout containerSingle = view.findViewById(R.id.containerSingleForm);
-
-        // Ocultar lista y formulario de edición
-        containerList.setVisibility(View.GONE);
-        containerForm.setVisibility(View.GONE);
-        containerSingle.setVisibility(View.VISIBLE);
-
-        EditText edtName = view.findViewById(R.id.edtSingleName);
-        EditText edtQuantity = view.findViewById(R.id.edtSingleQuantity);
-        EditText edtUnit = view.findViewById(R.id.edtSingleUnit);
-        EditText edtUnitPrice = view.findViewById(R.id.edtSingleUnitPrice);
-        EditText edtTotalPrice = view.findViewById(R.id.edtSingleTotalPrice);
-        Spinner spnUbicacion = view.findViewById(R.id.spnSingleUbicacion);
-        Button btnConfirm = view.findViewById(R.id.btnConfirmSingle);
-
-        // Cargar ubicaciones en el Spinner
-        cargarUbicacionesEnSpinner(context, spnUbicacion, "General");
-
-        // Rellenar campos
-        edtName.setText(name);
-        edtQuantity.setText(quantity);
-        edtUnit.setText(unit);
-        edtUnitPrice.setText(unitPrice);
-        edtTotalPrice.setText(totalPrice);
-
-        AlertDialog dialog = new AlertDialog.Builder(context)
-                .setView(view)
-                .setCancelable(true)
-                .create();
-
-        btnConfirm.setOnClickListener(v -> {
-            try {
-                String n = edtName.getText().toString().trim();
-                double q = edtQuantity.getText().toString().isEmpty() ? 0 : Double.parseDouble(edtQuantity.getText().toString());
-                String u = edtUnit.getText().toString().trim();
-                double up = edtUnitPrice.getText().toString().isEmpty() ? 0 : Double.parseDouble(edtUnitPrice.getText().toString());
-                double tp = edtTotalPrice.getText().toString().isEmpty() ? 0 : Double.parseDouble(edtTotalPrice.getText().toString());
-
-                if (n.isEmpty()) {
-                    Toast.makeText(context, "Ingrese un nombre", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                // Calcular precio faltante si corresponde
-                if (up == 0 && q > 0 && tp > 0) up = tp / q;
-                if (tp == 0 && q > 0 && up > 0) tp = q * up;
-
-                // Obtener ubicación seleccionada
-                String ubicacion = "General";
-                if (spnUbicacion.getSelectedItem() != null) {
-                    ubicacion = spnUbicacion.getSelectedItem().toString();
-                }
-
-                InventoryData.add(new Product(n, q, u, up, tp, ubicacion));
-
-                Toast.makeText(context, "Producto agregado al inventario", Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
-                if (listener != null) listener.onSaved();
-
-            } catch (Exception e) {
-                Toast.makeText(context, "Error al guardar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        dialog.show();
-    }
+    
 
     private static void cargarUbicacionesEnSpinner(Context context, Spinner spinner, String ubicacionSeleccionada) {
         List<String> ubicaciones = new ArrayList<>();

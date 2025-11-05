@@ -8,14 +8,6 @@ public class Product {
     private double totalPrice;
     private String ubicacion;
 
-    public Product(String name, double quantity, String unit, double unitPrice, double totalPrice) {
-        this.name = name;
-        this.quantity = quantity;
-        this.unit = unit;
-        this.unitPrice = unitPrice;
-        this.totalPrice = totalPrice;
-        this.ubicacion = "General";
-    }
 
     public Product(String name, double quantity, String unit, double unitPrice, double totalPrice, String ubicacion) {
         this.name = name;
